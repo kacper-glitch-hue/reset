@@ -1,0 +1,48 @@
+# ============================================================
+#  MolwReset - automatyczny reset mapy
+#
+#  Plugin NIE usuwa blokow z mapy. Zapamietuje tylko bloki
+#  POSTAWIONE PRZEZ GRACZY, wiec deski ktore sa na mapie od
+#  poczatku zostana nietkniete.
+# ============================================================
+
+# Co ile godzin ma sie resetowac (mozna ulamki, np. 0.5 = 30 min)
+interval-hours: 6
+
+# Ktore bloki maja byc usuwane (nazwy Material z Bukkita)
+blocks:
+  - COBWEB
+  - OAK_PLANKS
+
+# Swiaty w ktorych dziala. "*" = wszystkie
+worlds:
+  - "*"
+
+# Czy sledzic bloki stawiane w trybie kreatywnym
+track-creative: true
+
+# Ostrzezenia przed resetem (ile minut przed). Pusta lista = brak
+warnings-minutes: [5, 1]
+
+# Ile chunkow przetwarzac na tick (mniej = mniejszy lag)
+chunks-per-tick: 4
+
+# Czy usuwanie ma wywolywac fizyke (np. odpadajace pochodnie zamocowane do desek)
+apply-physics: true
+
+# Co ile minut zapisywac liste do pliku (zabezpieczenie przed crashem)
+autosave-minutes: 5
+
+# Czy wysylac komunikaty na czat
+broadcast: true
+
+messages:
+  prefix: "&8[&6Reset&8] &7"
+  warning: "&cReset mapy za &e%minutes% min&c! Pajeczyny i deski postawione przez graczy zostana usuniete."
+  started: "&eRozpoczeto reset mapy..."
+  done: "&aReset mapy zakonczony! Usunieto &e%count% &abloków."
+  status: "&7Nastepny reset mapy za &e%time%&7. Sledzone bloki: &e%tracked%&7."
+  resetting: "&eReset wlasnie trwa..."
+  reloaded: "&aConfig przeladowany."
+  no-permission: "&cNie masz uprawnien!"
+  usage: "&7Uzycie: &6/mapreset [status|now|reload]"

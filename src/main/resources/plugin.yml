@@ -1,0 +1,20 @@
+name: MolwReset
+version: ${project.version}
+main: pl.molw.reset.MolwReset
+api-version: '1.20'
+author: MOLW
+description: Automatyczny reset mapy - usuwa pajeczyny i deski postawione przez graczy
+
+commands:
+  mapreset:
+    description: Informacje o resecie mapy i zarzadzanie nim
+    usage: /mapreset [status|now|reload]
+    aliases: [resetmapy, mapareset]
+
+permissions:
+  molwreset.status:
+    description: Sprawdzanie czasu do resetu
+    default: true
+  molwreset.admin:
+    description: /mapreset now i /mapreset reload
+    default: op
